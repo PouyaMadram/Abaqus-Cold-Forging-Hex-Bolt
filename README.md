@@ -12,7 +12,7 @@
 ### Punch Force vs. Displacement
 
 <img width="862" height="537" alt="PunchForcevs Displacement" src="https://github.com/user-attachments/assets/94418360-e63e-407f-8507-cec88fd4c293" />
-
+Total punch force (full bolt). The sharp rise at the end corresponds to die filling.
 ## Model
 - One-sixth (60°) symmetric workpiece with rigid dies and punch
 - Friction coefficient: 0.05

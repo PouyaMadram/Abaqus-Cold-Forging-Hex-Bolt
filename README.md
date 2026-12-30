@@ -1,6 +1,8 @@
 # Abaqus Cold Forging of a Hex Bolt
 3D Abaqus/Explicit simulation of cold upset forging of a C10 steel hexagonal-head bolt.
 
+## Results
+![Von Mises stress contours](von_mises.png)
 ## Model
 - One-sixth (60°) symmetric workpiece with rigid dies and punch
 - Friction coefficient: 0.05

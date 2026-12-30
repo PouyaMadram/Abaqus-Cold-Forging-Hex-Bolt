@@ -1,11 +1,10 @@
-<img width="1260" height="728" alt="image" src="https://github.com/user-attachments/assets/e6cdbc7b-c993-4465-b539-2189421a0c69" /># Abaqus Cold Forging of a Hex Bolt
-3D Abaqus/Explicit simulation of cold upset forging of a C10 steel hexagonal-head bolt.
+
 
 ## Results
 
 ### von_mises
 <img width="1297" height="727" alt="von_mises" src="https://github.com/user-attachments/assets/48769537-c11b-4cf8-84cc-9248c2821cf3" />
-### Equivalent Plastic Strain (PEEQ)
+### Equivalent Plastic Strain
 
 <img width="1260" height="728" alt="EquivalentPlasticStrain" src="https://github.com/user-attachments/assets/6acd52e3-53f3-4b23-880d-4b0fdb407bae" />
 

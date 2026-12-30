@@ -2,7 +2,7 @@
 
 ## Results
 
-### von_mises
+### Von Mises Stress
 <img width="1297" height="727" alt="von_mises" src="https://github.com/user-attachments/assets/48769537-c11b-4cf8-84cc-9248c2821cf3" />
 
 ### Equivalent Plastic Strain

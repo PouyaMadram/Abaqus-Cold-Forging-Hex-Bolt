@@ -1,0 +1,269 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.Model(modelType=STANDARD_EXPLICIT, name='HexHead_V15')
+mdb.models['HexHead_V15'].ConstrainedSketch(name='RodSketch', sheetSize=20.0)
+mdb.models['HexHead_V15'].sketches['RodSketch'].Line(point1=(0.0, 0.0), point2=
+    (1.5, 0.0))
+mdb.models['HexHead_V15'].sketches['RodSketch'].ArcByCenterEnds(center=(0.0, 
+    0.0), direction=COUNTERCLOCKWISE, point1=(1.5, 0.0), point2=(0.75, 
+    1.29903810567666))
+mdb.models['HexHead_V15'].sketches['RodSketch'].Line(point1=(0.75, 
+    1.29903810567666), point2=(0.0, 0.0))
+mdb.models['HexHead_V15'].Part(dimensionality=THREE_D, name='Rod', type=
+    DEFORMABLE_BODY)
+mdb.models['HexHead_V15'].parts['Rod'].BaseSolidExtrude(depth=11.3634687403414, 
+    sketch=mdb.models['HexHead_V15'].sketches['RodSketch'])
+del mdb.models['HexHead_V15'].sketches['RodSketch']
+mdb.models['HexHead_V15'].parts['Rod'].DatumPlaneByPrincipalPlane(offset=5.0, 
+    principalPlane=XYPLANE)
+mdb.models['HexHead_V15'].parts['Rod'].PartitionCellByDatumPlane(cells=
+    mdb.models['HexHead_V15'].parts['Rod'].cells, datumPlane=
+    mdb.models['HexHead_V15'].parts['Rod'].datums[2])
+mdb.models['HexHead_V15'].ConstrainedSketch(name='DieLoSketch', sheetSize=30.0)
+mdb.models['HexHead_V15'].sketches['DieLoSketch'].rectangle(point1=(-5.0, -5.0)
+    , point2=(5.0, 5.0))
+mdb.models['HexHead_V15'].sketches['DieLoSketch'].CircleByCenterPerimeter(
+    center=(0.0, 0.0), point1=(1.51, 0.0))
+mdb.models['HexHead_V15'].Part(dimensionality=THREE_D, name='DieLower', type=
+    DEFORMABLE_BODY)
+mdb.models['HexHead_V15'].parts['DieLower'].BaseSolidExtrude(depth=5.0, sketch=
+    mdb.models['HexHead_V15'].sketches['DieLoSketch'])
+del mdb.models['HexHead_V15'].sketches['DieLoSketch']
+mdb.models['HexHead_V15'].parts['DieLower'].Round(edgeList=(
+    mdb.models['HexHead_V15'].parts['DieLower'].edges[12], ), radius=0.15)
+mdb.models['HexHead_V15'].ConstrainedSketch(name='DieUpSketch', sheetSize=30.0)
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].rectangle(point1=(-5.0, -5.0)
+    , point2=(5.0, 5.0))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(2.75, 
+    1.58771324027147), point2=(1.94438793766233e-16, 3.17542648054294))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(
+    1.94438793766233e-16, 3.17542648054294), point2=(-2.75, 1.58771324027147))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(-2.75, 
+    1.58771324027147), point2=(-2.75, -1.58771324027147))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(-2.75, 
+    -1.58771324027147), point2=(-5.83316381298699e-16, -3.17542648054294))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(
+    -5.83316381298699e-16, -3.17542648054294), point2=(2.75, 
+    -1.58771324027147))
+mdb.models['HexHead_V15'].sketches['DieUpSketch'].Line(point1=(2.75, 
+    -1.58771324027147), point2=(2.75, 1.58771324027147))
+mdb.models['HexHead_V15'].Part(dimensionality=THREE_D, name='DieUpper', type=
+    DEFORMABLE_BODY)
+mdb.models['HexHead_V15'].parts['DieUpper'].BaseSolidExtrude(depth=
+    7.3634687403414, sketch=mdb.models['HexHead_V15'].sketches['DieUpSketch'])
+del mdb.models['HexHead_V15'].sketches['DieUpSketch']
+mdb.models['HexHead_V15'].ConstrainedSketch(name='PunchSketch', sheetSize=20.0)
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(2.72, 
+    1.57039273219578), point2=(1.92317643288783e-16, 3.14078546439156))
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(
+    1.92317643288783e-16, 3.14078546439156), point2=(-2.72, 1.57039273219578))
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(-2.72, 
+    1.57039273219578), point2=(-2.72, -1.57039273219578))
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(-2.72, 
+    -1.57039273219578), point2=(-5.76952929866349e-16, -3.14078546439156))
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(
+    -5.76952929866349e-16, -3.14078546439156), point2=(2.72, 
+    -1.57039273219578))
+mdb.models['HexHead_V15'].sketches['PunchSketch'].Line(point1=(2.72, 
+    -1.57039273219578), point2=(2.72, 1.57039273219578))
+mdb.models['HexHead_V15'].Part(dimensionality=THREE_D, name='Punch', type=
+    DEFORMABLE_BODY)
+mdb.models['HexHead_V15'].parts['Punch'].BaseSolidExtrude(depth=3.0, sketch=
+    mdb.models['HexHead_V15'].sketches['PunchSketch'])
+del mdb.models['HexHead_V15'].sketches['PunchSketch']
+mdb.models['HexHead_V15'].Material(name='C10')
+mdb.models['HexHead_V15'].materials['C10'].Density(table=((7.85e-09, ), ))
+mdb.models['HexHead_V15'].materials['C10'].Elastic(table=((210000.0, 0.3), ))
+mdb.models['HexHead_V15'].materials['C10'].Plastic(table=((316.610922076398, 
+    0.0), (352.683871215948, 0.00332055299420977), (375.386196354476, 
+    0.00821244668402631), (399.549874304286, 0.018097381550932), (
+    433.895952726197, 0.0479338287965419), (461.825914368956, 
+    0.0978008289791955), (491.553732738576, 0.19765926793934), (
+    523.195136200588, 0.397508594589521), (542.64013399899, 0.59741599936191), 
+    (556.87330257653, 0.797348222368683), (568.17, 0.997294428571429), (
+    589.286527342644, 1.49719387367932), (604.743206564525, 1.99712027044493), 
+    (627.219008624997, 2.99701324281607), (643.670637108514, 
+    3.99693490172805)))
+mdb.models['HexHead_V15'].HomogeneousSolidSection(material='C10', name=
+    'SteelSection', thickness=None)
+mdb.models['HexHead_V15'].parts['Rod'].SectionAssignment(region=Region(
+    cells=mdb.models['HexHead_V15'].parts['Rod'].cells.getSequenceFromMask(
+    mask=('[#3 ]', ), )), sectionName='SteelSection')
+mdb.models['HexHead_V15'].parts['DieLower'].SectionAssignment(region=Region(
+    cells=mdb.models['HexHead_V15'].parts['DieLower'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), sectionName='SteelSection')
+mdb.models['HexHead_V15'].parts['DieUpper'].SectionAssignment(region=Region(
+    cells=mdb.models['HexHead_V15'].parts['DieUpper'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), sectionName='SteelSection')
+mdb.models['HexHead_V15'].parts['Punch'].SectionAssignment(region=Region(
+    cells=mdb.models['HexHead_V15'].parts['Punch'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), sectionName='SteelSection')
+mdb.models['HexHead_V15'].parts['Rod'].setMeshControls(elemShape=TET, regions=
+    mdb.models['HexHead_V15'].parts['Rod'].cells, technique=FREE)
+mdb.models['HexHead_V15'].parts['Rod'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.4)
+mdb.models['HexHead_V15'].parts['Rod'].seedEdgeBySize(constraint=FINER, 
+    deviationFactor=0.1, edges=
+    mdb.models['HexHead_V15'].parts['Rod'].edges.getSequenceFromMask(mask=(
+    '[#59c7 ]', ), ), size=0.25)
+mdb.models['HexHead_V15'].parts['Rod'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D10M, elemLibrary=EXPLICIT), ), regions=(
+    mdb.models['HexHead_V15'].parts['Rod'].cells, ))
+mdb.models['HexHead_V15'].parts['Rod'].generateMesh()
+mdb.models['HexHead_V15'].parts['DieLower'].setMeshControls(elemShape=TET, 
+    regions=mdb.models['HexHead_V15'].parts['DieLower'].cells, technique=FREE)
+mdb.models['HexHead_V15'].parts['DieLower'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['HexHead_V15'].parts['DieLower'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D4, elemLibrary=EXPLICIT), ), regions=(
+    mdb.models['HexHead_V15'].parts['DieLower'].cells, ))
+mdb.models['HexHead_V15'].parts['DieUpper'].setMeshControls(elemShape=TET, 
+    regions=mdb.models['HexHead_V15'].parts['DieUpper'].cells, technique=FREE)
+mdb.models['HexHead_V15'].parts['DieUpper'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['HexHead_V15'].parts['DieUpper'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D4, elemLibrary=EXPLICIT), ), regions=(
+    mdb.models['HexHead_V15'].parts['DieUpper'].cells, ))
+mdb.models['HexHead_V15'].parts['Punch'].setMeshControls(elemShape=TET, 
+    regions=mdb.models['HexHead_V15'].parts['Punch'].cells, technique=FREE)
+mdb.models['HexHead_V15'].parts['Punch'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['HexHead_V15'].parts['Punch'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D4, elemLibrary=EXPLICIT), ), regions=(
+    mdb.models['HexHead_V15'].parts['Punch'].cells, ))
+mdb.models['HexHead_V15'].parts['DieLower'].seedEdgeBySize(constraint=FINER, 
+    edges=
+    mdb.models['HexHead_V15'].parts['DieLower'].edges.getSequenceFromMask(
+    mask=('[#7 ]', ), ), size=0.25)
+mdb.models['HexHead_V15'].parts['DieLower'].generateMesh()
+mdb.models['HexHead_V15'].parts['DieUpper'].generateMesh()
+mdb.models['HexHead_V15'].parts['Punch'].generateMesh()
+mdb.models['HexHead_V15'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['HexHead_V15'].rootAssembly.Instance(dependent=ON, name='DieLower-1'
+    , part=mdb.models['HexHead_V15'].parts['DieLower'])
+mdb.models['HexHead_V15'].rootAssembly.Instance(dependent=ON, name='DieUpper-1'
+    , part=mdb.models['HexHead_V15'].parts['DieUpper'])
+mdb.models['HexHead_V15'].rootAssembly.Instance(dependent=ON, name='Rod-1', 
+    part=mdb.models['HexHead_V15'].parts['Rod'])
+mdb.models['HexHead_V15'].rootAssembly.Instance(dependent=ON, name='Punch-1', 
+    part=mdb.models['HexHead_V15'].parts['Punch'])
+mdb.models['HexHead_V15'].rootAssembly.translate(instanceList=('DieUpper-1', ), 
+    vector=(0.0, 0.0, 5.0))
+mdb.models['HexHead_V15'].rootAssembly.translate(instanceList=('Punch-1', ), 
+    vector=(0.0, 0.0, 11.4134687403414))
+mdb.models['HexHead_V15'].ExplicitDynamicsStep(massScaling=((SEMI_AUTOMATIC, 
+    MODEL, AT_BEGINNING, 0.0, 1.5e-07, BELOW_MIN, 0, 0, 0.0, 0.0, 0, None), ), 
+    name='Forming', previous='Initial', timePeriod=0.008)
+mdb.models['HexHead_V15'].SmoothStepAmplitude(data=((0.0, 0.0), (0.008, 1.0)), 
+    name='Ramp', timeSpan=STEP)
+mdb.models['HexHead_V15'].ContactProperty(name='ContactProp')
+mdb.models['HexHead_V15'].interactionProperties['ContactProp'].NormalBehavior(
+    allowSeparation=ON, pressureOverclosure=HARD)
+mdb.models['HexHead_V15'].interactionProperties['ContactProp'].TangentialBehavior(
+    directionality=ISOTROPIC, formulation=PENALTY, fraction=0.005, 
+    maximumElasticSlip=FRACTION, table=((0.05, ), ))
+mdb.models['HexHead_V15'].ContactExp(createStepName='Forming', name=
+    'GeneralContact')
+mdb.models['HexHead_V15'].interactions['GeneralContact'].includedPairs.setValuesInStep(
+    stepName='Forming', useAllstar=ON)
+mdb.models['HexHead_V15'].interactions['GeneralContact'].contactPropertyAssignments.appendInStep(
+    assignments=((GLOBAL, SELF, 'ContactProp'), ), stepName='Forming')
+mdb.models['HexHead_V15'].rootAssembly.ReferencePoint(point=(0.0, 0.0, 2.5))
+mdb.models['HexHead_V15'].rootAssembly.ReferencePoint(point=(0.0, 0.0, 
+    8.6817343701707))
+mdb.models['HexHead_V15'].rootAssembly.ReferencePoint(point=(0.0, 0.0, 
+    12.9134687403414))
+mdb.models['HexHead_V15'].RigidBody(bodyRegion=Region(
+    cells=mdb.models['HexHead_V15'].rootAssembly.instances['DieLower-1'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), name='DieLowerRigid', refPointRegion=Region(
+    referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[10], )))
+mdb.models['HexHead_V15'].RigidBody(bodyRegion=Region(
+    cells=mdb.models['HexHead_V15'].rootAssembly.instances['DieUpper-1'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), name='DieUpperRigid', refPointRegion=Region(
+    referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[11], )))
+mdb.models['HexHead_V15'].RigidBody(bodyRegion=Region(
+    cells=mdb.models['HexHead_V15'].rootAssembly.instances['Punch-1'].cells.getSequenceFromMask(
+    mask=('[#1 ]', ), )), name='PunchRigid', refPointRegion=Region(
+    referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[12], )))
+mdb.models['HexHead_V15'].EncastreBC(createStepName='Initial', name=
+    'FixDieLower', region=Region(referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[10], )))
+mdb.models['HexHead_V15'].EncastreBC(createStepName='Initial', name=
+    'FixDieUpper', region=Region(referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[11], )))
+mdb.models['HexHead_V15'].DisplacementBC(amplitude='Ramp', createStepName=
+    'Forming', name='PunchMotion', region=Region(referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[12], )), u1=0.0, u2=
+    0.0, u3=-4.7134687403414, ur1=0.0, ur2=0.0, ur3=0.0)
+mdb.models['HexHead_V15'].DisplacementBC(createStepName='Initial', name=
+    'RodBottomSupport', region=Region(
+    faces=mdb.models['HexHead_V15'].rootAssembly.instances['Rod-1'].faces.getSequenceFromMask(
+    mask=('[#100 ]', ), )), u3=0.0)
+mdb.models['HexHead_V15'].rootAssembly.Set(name='SymAxis', nodes=
+    mdb.models['HexHead_V15'].rootAssembly.instances['Rod-1'].nodes.getSequenceFromMask(
+    mask=('[#3ffc046 #0 #fffff800 #7 ]', ), ))
+mdb.models['HexHead_V15'].rootAssembly.Set(name='Sym0', nodes=
+    mdb.models['HexHead_V15'].rootAssembly.instances['Rod-1'].nodes.getSequenceFromMask(
+    mask=('[#fc003f09 #7ff #0:2 #ffffffe0 #ffffffff #3fffffff #0:12', 
+    ' #fffffc00 #ffffffff:3 #3 ]', ), ))
+mdb.models['HexHead_V15'].rootAssembly.Set(name='Sym60', nodes=
+    mdb.models['HexHead_V15'].rootAssembly.instances['Rod-1'].nodes.getSequenceFromMask(
+    mask=('[#b0 #fc00f800 #7ff #fffffff8 #0:5 #fff80000 #ffffffff:5', ' #7f ]', 
+    ), ))
+mdb.models['HexHead_V15'].rootAssembly.DatumCsysByThreePoints(coordSysType=
+    CARTESIAN, name='Csys60', origin=(0.0, 0.0, 0.0), point1=(0.5, 
+    0.866025403784439, 0.0), point2=(-0.866025403784439, 0.5, 0.0))
+mdb.models['HexHead_V15'].DisplacementBC(createStepName='Initial', name=
+    'SymAxisBC', region=mdb.models['HexHead_V15'].rootAssembly.sets['SymAxis'], 
+    u1=0.0, u2=0.0)
+mdb.models['HexHead_V15'].DisplacementBC(createStepName='Initial', name=
+    'Sym0BC', region=mdb.models['HexHead_V15'].rootAssembly.sets['Sym0'], u2=
+    0.0)
+mdb.models['HexHead_V15'].DisplacementBC(createStepName='Initial', localCsys=
+    mdb.models['HexHead_V15'].rootAssembly.datums[26], name='Sym60BC', region=
+    mdb.models['HexHead_V15'].rootAssembly.sets['Sym60'], u2=0.0)
+mdb.models['HexHead_V15'].fieldOutputRequests['F-Output-1'].setValues(
+    numIntervals=40, variables=('S', 'LE', 'U', 'PEEQ', 'V'))
+mdb.models['HexHead_V15'].HistoryOutputRequest(createStepName='Forming', name=
+    'Energy', numIntervals=200, variables=('ALLKE', 'ALLIE', 'ALLWK', 'ALLFD'))
+mdb.models['HexHead_V15'].HistoryOutputRequest(createStepName='Forming', name=
+    'PunchForce', numIntervals=200, region=Region(referencePoints=(
+    mdb.models['HexHead_V15'].rootAssembly.referencePoints[12], )), variables=(
+    'RF3', 'U3'))
+mdb.Job(description='Long rod, top end upset into a hexagonal head', 
+    explicitPrecision=SINGLE, model='HexHead_V15', multiprocessingMode=DEFAULT, 
+    name='HexHead_V15_Job', nodalOutputPrecision=SINGLE, numCpus=2, numDomains=
+    2, type=ANALYSIS)
+mdb.models['HexHead_V15'].rootAssembly.regenerate()
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.jobs['HexHead_V15_Job'].submit(consistencyChecking=OFF)
+mdb.jobs['HexHead_V15_Job'].waitForCompletion()
+del mdb.models['Model-1']
+# Save by Asus on 2026_12_24-14.46.23; build 2024 2023_09_21-16.25.25 RELr426 190762
